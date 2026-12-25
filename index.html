@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Abuela Mágica</title>
+<link rel="canonical" href="https://borjamirc.github.io/abuela-magica/">
+<noscript><meta http-equiv="refresh" content="0; url=https://borjamirc.github.io/abuela-magica/"></noscript>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 16px; padding: 24px;
+         box-sizing: border-box; text-align: center; background: #130c22; color: #f6efe0;
+         font: 20px/1.4 system-ui, sans-serif; }
+  a { color: #ffd23f; font-weight: 700; }
+</style>
+</head>
+<body>
+<div>El juego se cambió de casa.</div>
+<a href="https://borjamirc.github.io/abuela-magica/">Ir a Mi Abuela Mágica</a>
+<script>
+// Lets go of the old address's offline worker first, then moves on; never waits long.
+const go = () => location.replace('https://borjamirc.github.io/abuela-magica/');
+setTimeout(go, 1500);
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations()
+    .then(all => Promise.all(all.filter(r => new URL(r.scope).pathname === '/kingdom-kids/').map(r => r.unregister())))
+    .then(go, go);
+} else go();
+</script>
+</body>
+</html>
